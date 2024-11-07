@@ -22,12 +22,22 @@ Velocities can be reversed easily with a negative `scale_vel_from_dev` and `scal
 
 However, when using an absolute position encoder with a non-reversible direction (like a Renishaw RLS AksIM), it may report angle that increases in the wrong direction.
 
-This could be solved by a general linear transformation:
+This could be solved at the `bus.yml` level if there were an offset, so that we could apply the simple transformation (in degrees):
 
 
-$$\large\theta_{user} = 2\pi -\theta_{device}$$
- 
+$$\large\theta_{user} = 360.0 -\theta_{device}$$
 
+$\theta_{device}$ | $\theta_{user}$
+-- | -- 
+360 | 0
+315 | 45
+270 | 90
+225 | 135
+180 | 180
+135 | 225
+90 | 270
+45 | 315
+0 | 360
 
 ## Desired Resolution
 
