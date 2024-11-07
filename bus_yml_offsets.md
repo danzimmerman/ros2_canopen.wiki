@@ -1,0 +1,34 @@
+# Project - Allow Device Offsets in `bus.yml`
+
+## Problem Statement
+
+Currently the `ros2_canopen` `Cia402` driver allows custom scalings in `bus.yml`. For example. `scale_pos_from_dev` applies a custom scaling to the raw drive output position reading.
+
+https://ros-industrial.github.io/ros2_canopen/manual/rolling/user-guide/cia402-driver.html#bus-configuration-parameters
+
+This can be used to convert the CiA402 register values (position encoder counts, for example) to SI values or other convenient user values:
+
+**Parameter** | **Type** | **Description**
+-- | -- | --
+scale_pos_to_dev | double | Scaling factor to convert from SI units to device units for position
+scale_vel_to_dev | double | Scaling factor to convert from SI units to device units for velocity.
+scale_pos_from_dev | double | Scaling factor to convert from device units to SI units for position.
+scale_vel_from_dev | double | Scaling factor to convert from device units to SI units for velocity.
+scale_eff_from_dev $^\dagger$ | double | Scaling factor to convert from device units to SI units for torque.
+
+$^\dagger$ This is not in the docs, but comes from [upstream PR 316](https://github.com/ros-industrial/ros2_canopen/pull/316) which adds the `0x6077` CiA402 CANOpen register for actual torque.
+
+Velocities can be reversed easily with a negative `scale_vel_from_dev` and `scale_vel_to_dev`.
+
+However, when using an absolute position encoder with a non-reversible direction (like a Renishaw RLS AksIM), it may report angle that increases in the wrong direction.
+
+This could be solved by a general linear transformation:
+
+
+$$\large\theta_{user} = 2\pi -\theta_{device}$$
+ 
+
+
+## Desired Resolution
+
+Implement `offset_pos_from_dev` and `offset_pos_to_dev` in the `Cia402` driver.
