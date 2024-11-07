@@ -41,3 +41,7 @@ $\theta_{device}$ | $\theta_{user}$
 ## Desired Resolution
 
 Implement `offset_pos_from_dev` and `offset_pos_to_dev` in the `Cia402` driver.
+
+## Work in Progress
+
+This will be implemented on https://github.com/danzimmerman/ros2_canopen/tree/dz/cia-402-device-offsets
