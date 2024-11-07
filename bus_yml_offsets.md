@@ -18,12 +18,11 @@ scale_eff_from_dev $^\dagger$ | double | Scaling factor to convert from device u
 
 $^\dagger$ This is not in the docs, but comes from [upstream PR 316](https://github.com/ros-industrial/ros2_canopen/pull/316) which adds the `0x6077` CiA402 CANOpen register for actual torque.
 
-Velocities can be reversed easily with a negative `scale_vel_from_dev` and `scale_vel_to_dev`.
+If necessariy, measured velocities can be reversed easily with a negative `scale_vel_from_dev` and `scale_vel_to_dev`.
 
-However, when using an absolute position encoder with a non-reversible direction (like a Renishaw RLS AksIM), it may report angle that increases in the wrong direction.
+However, when using an **absolute** position encoder with a non-reversible direction (like a Renishaw RLS AksIM), it may report an angular position that increases in the wrong direction relative to some desired angle convention depending on how it is physically installed. 
 
 This could be solved at the `bus.yml` level if there were an offset, so that we could apply the simple transformation (in degrees):
-
 
 $$\large\theta_{user} = 360.0 -\theta_{device}$$
 
