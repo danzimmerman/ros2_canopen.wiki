@@ -38,13 +38,30 @@ $\theta_{device}$ | $\theta_{user}$
 45 | 315
 0 | 360
 
-To convert from encoder counts $c_e$ to radians we would have:
+To convert from encoder counts $c_e$ to $\theta$ in radians we would have:
 
-$$\large\theta = 2\pi - \alpha*c_e$$
+$$\large\theta = 2\pi - \alpha c_e$$
 
 To convert back, we need:
 
-$$\large\frac{\theta-2\pi}{-\alpha} = c_e = \frac{2\pi-\theta}{\alpha}$$ 
+$$\large\frac{\theta-2\pi}{-\alpha} = c_e = \frac{2\pi-\theta}{\alpha}$$
+
+Assuming we implement:
+
+`angle = scale_pos_from_dev * encoder_count + offset_pos_from_dev;`
+
+and 
+
+`encoder_count = scale_pos_to_dev * angle + offset_pos_to_dev`
+
+We have, where $c_{fs}$ is full-scale encoder counts:
+
+Setting | Value
+-- | --
+`scale_pos_from_dev` | $\large-\frac{2\pi}{c_{fs}}$
+`offset_pos_from_dev` | $\large 2\pi$
+`scale_pos_to_dev` | $\large-\frac{c_{fs}}{2\pi}$
+`offset_pos_to_dev` | $\large c_{fs}$
 
 ## Desired Resolution
 
