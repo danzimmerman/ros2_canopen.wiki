@@ -38,6 +38,14 @@ $\theta_{device}$ | $\theta_{user}$
 45 | 315
 0 | 360
 
+To convert from encoder counts $c_e$ to radians we would have:
+
+$$\large\theta = 2\pi - \alpha*c_e$$
+
+To convert back, we need:
+
+$$\large\frac{\theta-2\pi}{-\alpha} = c_e = \frac{2\pi-\theta}{\alpha}$$ 
+
 ## Desired Resolution
 
 Implement `offset_pos_from_dev` and `offset_pos_to_dev` in the `Cia402` driver.
