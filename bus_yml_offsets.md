@@ -38,6 +38,7 @@ $\theta_{device}$ | $\theta_{user}$
 45 | 315
 0 | 360
 
+## Radians to Encoder Counts 
 To convert from encoder counts $c_e$ to $\theta$ in radians we would have:
 
 $$\large\theta = 2\pi - \alpha c_e$$
