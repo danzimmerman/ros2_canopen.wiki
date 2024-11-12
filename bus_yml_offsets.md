@@ -45,3 +45,7 @@ Implement `offset_pos_from_dev` and `offset_pos_to_dev` in the `Cia402` driver.
 ## Work in Progress
 
 This will be implemented on https://github.com/danzimmerman/ros2_canopen/tree/dz/cia-402-device-offsets
+
+## Notes
+
+The class member `config_` is a `YAML::Node` declared in `canopen_core/include/canopen_core/node_interfaces/node_canopen_driver.hpp`. I'd expect it to just pick up new keys.
