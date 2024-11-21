@@ -47,6 +47,46 @@ typedef ModeForwardHelper<
 
 It looks like `ModeForwardHelper` is simpler. It's [here](https://github.com/ros-industrial/ros2_canopen/blob/eb219ebd9a8a3743a15c0f6d82356b9e1443e803/canopen_402_driver/include/canopen_402_driver/mode_forward_helper.hpp#L29).
 
-Looks like it leads to the `lely_driver_bridge` `sync_sdo_write_typed` [here](https://github.com/ros-industrial/ros2_canopen/blob/eb219ebd9a8a3743a15c0f6d82356b9e1443e803/canopen_base_driver/include/canopen_base_driver/lely_driver_bridge.hpp#L488).
+Looks like it leads to the `lely_driver_bridge` `driver->universal_set_value()` [here](https://github.com/ros-industrial/ros2_canopen/blob/eb219ebd9a8a3743a15c0f6d82356b9e1443e803/canopen_base_driver/include/canopen_base_driver/lely_driver_bridge.hpp#L825):
 
-Anyway
+```c++
+template <typename T>
+  void universal_set_value(uint16_t index, uint8_t subindex, T value)
+  {
+    bool is_rpdo = false;
+    if (this->pdo_map_->find(index) != this->pdo_map_->end())
+    {
+      auto object = this->pdo_map_->at(index);
+      if (object.find(subindex) != object.end())
+      {
+        auto entry = object.at(subindex);
+        is_rpdo = entry.is_rpdo;
+      }
+    }
+    if (is_rpdo)
+    {
+      std::scoped_lock<std::mutex> lck(this->dictionary_mutex_);
+      this->dictionary_->setVal<T>(index, subindex, value);
+      this->tpdo_mapped[index][subindex] = value;
+      this->tpdo_mapped[index][subindex].WriteEvent();
+    }
+    else
+    {
+      sync_sdo_write_typed(index, subindex, value, this->sdo_timeout);
+    }
+  }
+```
+
+We have `this->dictionary_->setVal<T>(...)` [here](https://github.com/ros-industrial/ros2_canopen/blob/eb219ebd9a8a3743a15c0f6d82356b9e1443e803/canopen_base_driver/include/canopen_base_driver/lely_driver_bridge.hpp#L476).
+
+This is ultimately where the type goes in for the `ModeForwardHelpers` I guess but we're going to leave the `ros2_canopen` library and move on to the Lely library there.
+
+`sync_sdo_write_typed` [here](https://github.com/ros-industrial/ros2_canopen/blob/eb219ebd9a8a3743a15c0f6d82356b9e1443e803/canopen_base_driver/include/canopen_base_driver/lely_driver_bridge.hpp#L488).
+
+### Summary of WIP
+
+Profiled Position Mode uses `ModeTargetHelper` which seems to use `boost::numeric_cast<T>`
+
+The rest use `ModeForwardHelper` to set the target which just passes everything on to the Lely library.
+
+TO-DO: figure out where the Lely library goes.
