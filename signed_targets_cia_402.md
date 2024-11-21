@@ -1,4 +1,8 @@
-WIP in response to https://github.com/ros-industrial/ros2_canopen/issues/333 and some things I need to work on.
+# Understanding `ros2_canopen` SDO/RPDO/TPDO Data Flow
+
+WIP in response to https://github.com/ros-industrial/ros2_canopen/issues/333 and some things I need to work on with floats and signed targets.
+
+## Following `setTarget()`
 
 If you're using the `CiA402` driver you can use the `/motor1/target` service to set negative velocity targets.
 
