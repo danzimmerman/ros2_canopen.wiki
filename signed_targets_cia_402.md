@@ -1,3 +1,5 @@
+WIP in response to https://github.com/ros-industrial/ros2_canopen/issues/333 and some things I need to work on.
+
 If you're using the `CiA402` driver you can use the `/motor1/target` service to set negative velocity targets.
 
 This is handled by the `Motor402` class [here](https://github.com/ros-industrial/ros2_canopen/blob/master/canopen_402_driver/src/motor.cpp#L22) which ultimately calls the templated `ModeTargetHelper` `setTarget()` [here](https://github.com/ros-industrial/ros2_canopen/blob/eb219ebd9a8a3743a15c0f6d82356b9e1443e803/canopen_402_driver/include/canopen_402_driver/mode_target_helper.hpp#L35). (`selected_mode_` is a `ModeSharedPtr` declared [here](https://github.com/ros-industrial/ros2_canopen/blob/master/canopen_402_driver/include/canopen_402_driver/motor.hpp#L193) which is typedef'd shared pointer to a `Mode` [here](https://github.com/ros-industrial/ros2_canopen/blob/eb219ebd9a8a3743a15c0f6d82356b9e1443e803/canopen_402_driver/include/canopen_402_driver/mode.hpp#L45))
